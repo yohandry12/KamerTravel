@@ -22,6 +22,7 @@ const searchRoutes = require('./routes/searchRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
 const publicRoutes = require('./routes/publicRoutes');
+const reviewRoutes = require('./routes/reviewRoutes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/agency', agencyRoutes);
@@ -29,7 +30,7 @@ app.use('/api/search', searchRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/public', publicRoutes);
-
+app.use('/api/reviews', reviewRoutes);
 // Test Route
 app.get('/', (req, res) => {
     res.json({ message: 'Welcome to KamerTravel API' });

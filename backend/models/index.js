@@ -14,6 +14,7 @@ db.Route = require('./Route')(sequelize, Sequelize);
 db.Schedule = require('./Schedule')(sequelize, Sequelize);
 db.Booking = require('./Booking')(sequelize, Sequelize);
 db.Ticket = require('./Ticket')(sequelize, Sequelize);
+db.Review = require('./Review')(sequelize, Sequelize);
 
 // Define associations
 // User <-> Agency
@@ -46,5 +47,14 @@ db.Booking.belongsTo(db.User, { foreignKey: 'userId' });
 // Booking <-> Ticket
 db.Booking.hasMany(db.Ticket, { foreignKey: 'bookingId' });
 db.Ticket.belongsTo(db.Booking, { foreignKey: 'bookingId' });
+
+// 👇 AJOUT DES ASSOCIATIONS POUR LES AVIS (REVIEWS)
+// User <-> Review
+db.User.hasMany(db.Review, { foreignKey: 'userId' });
+db.Review.belongsTo(db.User, { foreignKey: 'userId' }); // Important pour récupérer l'auteur de l'avis
+
+// Agency <-> Review
+db.Agency.hasMany(db.Review, { foreignKey: 'agencyId' });
+db.Review.belongsTo(db.Agency, { foreignKey: 'agencyId' });
 
 module.exports = db;

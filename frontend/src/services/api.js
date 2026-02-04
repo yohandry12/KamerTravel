@@ -78,6 +78,16 @@ export const uploadService = {
     }),
 };
 
+export const reviewService = {
+    // data = { agencyId, rating, comment }
+    addReview: (data) => api.post('/reviews', data),
+    
+    // params = { page: 1, limit: 10 }
+    getAgencyReviews: (agencyId, params) => api.get(`/reviews/agency/${agencyId}`, { params }),
+    
+    deleteReview: (id) => api.delete(`/reviews/${id}`),
+};
+
 export const publicService = {
     getAgency: (id) => api.get(`/public/agencies/${id}`),
     getAgencies: () => api.get('/public/agencies'),
