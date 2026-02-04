@@ -21,3 +21,20 @@ body {
     animation: shimmer 1.5s infinite;
   }
 }
+
+.perspective-container { perspective: 1000px; }
+                .tilt-card { 
+                    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+                    transform-style: preserve-3d; 
+                }
+                .tilt-card:hover { 
+                    transform: rotateX(5deg) rotateY(5deg) scale(1.02); 
+                    box-shadow: -10px 10px 30px rgba(0,0,0,0.1);
+                }
+                @keyframes pulse-glow {
+                    0%, 100% { opacity: 1; box-shadow: 0 0 10px rgba(13, 148, 136, 0.5); }
+                    50% { opacity: .8; box-shadow: 0 0 20px rgba(13, 148, 136, 0.8); }
+                }
+                .animate-pulse-glow {
+                    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+                }

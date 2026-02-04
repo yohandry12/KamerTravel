@@ -79,6 +79,7 @@ export const uploadService = {
 };
 
 export const publicService = {
+    getAgency: (id) => api.get(`/public/agencies/${id}`),
     getAgencies: () => api.get('/public/agencies'),
     getAgencySchedules: (agencyId) => api.get(`/public/agencies/${agencyId}/schedules`),
 };
